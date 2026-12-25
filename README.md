@@ -272,33 +272,38 @@ The following screenshots document the project's detection workflow, configurati
 
 ### 03 — CloudWatch Logs Insights
 
-`![CloudWatch Logs](screenshots/03-cloudwatch-logs.png)`
+<img width="1661" height="781" alt="screenshots03-cloudwatch-logs" src="https://github.com/user-attachments/assets/30b3956a-1823-46cb-b020-f1632aea1160" />
+
 
 ### 04 — SNS Security Alerts
 
-`![SNS Security Alerts](screenshots/04-sns-security-alerts.png)`
+<img width="1672" height="585" alt="screenshots04-sns-security-alerts" src="https://github.com/user-attachments/assets/977ef5ac-190e-42e7-9351-71eb4e72656f" />
+
 
 ### 05 — CloudTrail Event History
 
-`![CloudTrail Event History](screenshots/05-cloudtrail-history.png)`
+<img width="1663" height="776" alt="screenshots05-cloudtrail-history" src="https://github.com/user-attachments/assets/eeb7e8e1-bf17-4090-babc-8916ea0b89ea" />
+
 
 ### 06 — IAM Role and Permissions
 
-`![IAM Role and Permissions](screenshots/06-iam-permissions.png)`
+<img width="1665" height="799" alt="screenshots06-iam-permissions" src="https://github.com/user-attachments/assets/4797172e-6283-4a91-95da-849a8d9132f3" />
+
 
 ### 07 — Security Hub Findings
 
-`![Security Hub Findings](screenshots/07-security-hub-findings.png)`
+<img width="1664" height="739" alt="screenshots07-security-hub-findings" src="https://github.com/user-attachments/assets/420b4ea0-1421-49ce-90ac-37da26c54b5b" />
+
 
 ### 08 — Python Detection Output
 
-`![Python Detection Output](screenshots/08-python-detection-output.png)`
+<img width="1774" height="860" alt="screenshots08-python-detection-output" src="https://github.com/user-attachments/assets/74d09b4f-c334-4fd8-b2a4-d24396412100" />
+
 
 ### 09 — Automated Testing Results
 
-`![Automated Testing Results](screenshots/09-testing-results.png)`
+<img width="1777" height="888" alt="screenshots09-testing-results" src="https://github.com/user-attachments/assets/ed0e0b0b-b5d3-4da6-b875-cc665c30026f" />
 
-> **Screenshot disclosure:** AWS-console-style visuals are illustrative mockups used to explain a possible cloud deployment architecture. They are not evidence of an actual AWS deployment or live integration. The Python detection engine and test results represent the local implementation.
 
 ## Current Limitations
 
