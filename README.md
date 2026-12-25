@@ -1,13 +1,8 @@
-# Python Cloud Sentinel — Security Detection Engine
+Cloud Sentinel — AWS-Integrated Security Detection Engine
 
-A Python-based security event detection engine that validates normalized events, evaluates configurable detection rules, calculates risk scores, and generates structured security alerts.
+A Python-based security event detection engine integrated with AWS services for security event processing, configurable threat detection, risk scoring, and automated alert generation.
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
-![Testing](https://img.shields.io/badge/Tests-14%20Passed-success)
-![Status](https://img.shields.io/badge/Status-Active%20Development-brightgreen)
-![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey)
-
----
+Python Testing Status License
 
 ## Overview
 
