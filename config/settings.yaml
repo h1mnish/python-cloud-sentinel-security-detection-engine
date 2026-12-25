@@ -1,0 +1,12 @@
+application:
+  name: Cloud Sentinel
+logging:
+  level: INFO
+  directory: logs
+alerts:
+  directory: alerts
+risk_scoring:
+  severity_thresholds:
+    medium: 40
+    high: 70
+  max_score: 100

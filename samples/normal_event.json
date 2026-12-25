@@ -1,0 +1,18 @@
+{
+  "_synthetic": true,
+  "event_id": "evt-normal-0001",
+  "event_name": "ApiCall",
+  "event_source": "sample.identity.example",
+  "timestamp": "2026-01-15T10:30:00Z",
+  "user_identity": {
+    "principal_id": "user-1042",
+    "username": "analyst@example.test"
+  },
+  "source_ip": "198.51.100.24",
+  "resource": {
+    "resource_id": "storage-bucket-demo",
+    "resource_type": "ObjectStorage"
+  },
+  "api_action": "ListObjects",
+  "unusual_api_activity": false
+}

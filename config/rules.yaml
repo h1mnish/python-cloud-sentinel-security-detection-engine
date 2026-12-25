@@ -1,0 +1,66 @@
+rules:
+  - id: API-001
+    name: Unusual API activity
+    description: Detects an event flagged for unusual API request volume or behavior.
+    event_names: [ApiCall, ConsoleLogin]
+    match: all
+    conditions:
+      - field: unusual_api_activity
+        operator: equals
+        value: true
+    base_risk_score: 45
+    severity: MEDIUM
+
+  - id: AUTH-001
+    name: Multiple failed login attempts
+    description: Detects repeated failed login attempts associated with an identity.
+    event_names: [ConsoleLogin, LoginAttempt]
+    match: all
+    conditions:
+      - field: failed_login_count
+        operator: greater_than_or_equal
+        value: 5
+    base_risk_score: 70
+    severity: HIGH
+
+  - id: AUTH-002
+    name: Suspicious login activity
+    description: Detects successful logins from a new device or location.
+    event_names: [ConsoleLogin, LoginAttempt]
+    match: any
+    conditions:
+      - field: new_device
+        operator: equals
+        value: true
+      - field: new_location
+        operator: equals
+        value: true
+    base_risk_score: 65
+    severity: MEDIUM
+
+  - id: NET-001
+    name: Risky security group change
+    description: Detects security group ingress opened to the public internet.
+    event_names: [AuthorizeSecurityGroupIngress, SecurityGroupChange]
+    match: all
+    conditions:
+      - field: change.direction
+        operator: equals
+        value: ingress
+      - field: change.cidr
+        operator: equals
+        value: 0.0.0.0/0
+    base_risk_score: 80
+    severity: HIGH
+
+  - id: IAM-001
+    name: Unauthorized IAM-related activity
+    description: Detects IAM actions explicitly marked as unauthorized.
+    event_names: [CreateAccessKey, AttachUserPolicy, PutUserPolicy, DeleteRole, IAMActivity]
+    match: all
+    conditions:
+      - field: authorized
+        operator: equals
+        value: false
+    base_risk_score: 85
+    severity: HIGH

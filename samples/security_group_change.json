@@ -1,0 +1,23 @@
+{
+  "_synthetic": true,
+  "event_id": "evt-network-0004",
+  "event_name": "AuthorizeSecurityGroupIngress",
+  "event_source": "sample.network.example",
+  "timestamp": "2026-01-15T11:45:00Z",
+  "user_identity": {
+    "principal_id": "user-4411",
+    "username": "admin@example.test"
+  },
+  "source_ip": "198.51.100.91",
+  "resource": {
+    "resource_id": "sg-demo-02",
+    "resource_type": "SecurityGroup"
+  },
+  "change": {
+    "direction": "ingress",
+    "protocol": "tcp",
+    "from_port": 22,
+    "to_port": 22,
+    "cidr": "0.0.0.0/0"
+  }
+}
