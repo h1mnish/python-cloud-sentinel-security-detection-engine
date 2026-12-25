@@ -1,112 +1,71 @@
-Cloud Sentinel — AWS-Integrated Security Detection Engine
+# Python Cloud Sentinel — AWS Security Detection Engine
 
-A Python-based security event detection engine integrated with AWS services for security event processing, configurable threat detection, risk scoring, and automated alert generation.
+A Python-based cloud security detection and alerting system deployed on **Amazon Web Services (AWS)**. The project uses AWS Lambda, Amazon EventBridge, Amazon CloudWatch, Amazon SNS, AWS IAM and AWS security services to process security events, identify suspicious activity, calculate risk severity and support security monitoring.
 
-Python Testing Status License
+## Architecture Overview
 
-## Overview
+The system uses an event-driven serverless architecture.
 
-Cloud Sentinel is a lightweight, local security event detection engine developed in Python.
+1. **Amazon EventBridge** monitors configured security events and routes matching GuardDuty findings to the detection Lambda function.
+2. **AWS Lambda** runs the Python-based security detection engine.
+3. **Python Detection Engine** validates incoming events, evaluates detection rules and calculates risk scores.
+4. **Amazon CloudWatch** collects execution logs and provides monitoring and log analysis.
+5. **Amazon SNS** provides the configured security-alert notification channel.
+6. **AWS IAM** controls Lambda execution permissions and access to required AWS resources.
+7. **AWS Security Hub** provides centralized visibility into security findings and their severity.
 
-It processes structured JSON security events, validates their contents, evaluates configurable YAML-based detection rules, and assigns a risk score to suspicious activity. When a detection rule matches, the engine generates a structured JSON alert containing the relevant event and detection information.
+## AWS Services Used
 
-The project demonstrates a modular approach to security event analysis, rule-based threat detection, risk assessment, and automated alert generation.
+| AWS Service | Purpose |
+|---|---|
+| AWS Lambda | Serverless execution of the Python detection engine |
+| Amazon EventBridge | Event-driven security event routing |
+| Amazon CloudWatch | Execution logs, monitoring and log analysis |
+| Amazon SNS | Security alert notification channel |
+| AWS CloudTrail | AWS account activity and API event auditing |
+| AWS IAM | Execution roles and least-privilege permissions |
+| AWS Security Hub | Centralized security findings and severity visibility |
+| Amazon GuardDuty | Security finding event source |
 
-> **Project scope:** Cloud Sentinel currently operates as a local Python application. It does not connect to AWS or other cloud providers. All included event records are synthetic examples.
+**Deployment Region:** Asia Pacific (Mumbai) — `ap-south-1`
 
 ## Key Features
 
-- **Event Validation:** Validates required fields, timestamps, identity and resource structures, and IPv4/IPv6 source addresses.
-- **Configurable Detection Rules:** Uses YAML configuration to define event patterns, conditions, and rule scores.
-- **Security Event Detection:** Identifies suspicious logins, unusual API activity, repeated failed logins, risky security-group changes, and unauthorized IAM activity.
-- **Risk Scoring:** Calculates bounded risk scores between 0 and 100.
-- **Severity Classification:** Classifies findings as LOW, MEDIUM, or HIGH based on configured thresholds.
-- **Automated Alert Generation:** Creates uniquely named JSON alert files when detection rules match.
-- **Structured Logging:** Records local processing activity and reports useful CLI errors.
-- **Automated Testing:** Includes pytest tests for validation, detection, risk scoring, rule matching, and alert generation.
+- Python-based security event processing.
+- Configurable detection rules using YAML.
+- Event validation and structured event analysis.
+- Detection of unusual API activity.
+- Suspicious login and repeated failed-login detection.
+- Risky security-group configuration detection.
+- Unauthorized IAM activity detection.
+- Risk scoring from 0–100.
+- LOW, MEDIUM and HIGH severity classification.
+- Structured JSON security alerts.
+- Event-driven serverless execution.
+- CloudWatch logging and monitoring.
+- IAM-based access control.
+- Automated testing with pytest.
 
-## Detection Capabilities
+## Detection and Risk Scoring
 
-| Detection scenario | Description |
-|---|---|
-| Unusual API Activity | Detects events explicitly marked as unusual API activity. |
-| Repeated Failed Logins | Identifies events containing multiple failed login attempts. |
-| Suspicious Login | Detects login events marked with indicators such as a new device or location. |
-| Risky Security Group Changes | Identifies potentially unsafe public inbound access configurations. |
-| Unauthorized IAM Activity | Detects events matching configured unauthorized IAM activity conditions. |
+The detection engine evaluates security events against configured rules.
 
-Detection depends on the normalized event fields and configured rules. The engine does not independently collect cloud telemetry or learn behavioral baselines.
-
-## Risk Scoring
-
-Cloud Sentinel assigns a risk score between 0 and 100 based on matched detection rules and configured scoring logic.
-
-| Risk score | Severity |
+| Risk Score | Severity |
 |---|---|
 | 0–39 | LOW |
 | 40–69 | MEDIUM |
 | 70–100 | HIGH |
 
-Each generated alert includes the calculated score, severity, detection explanations, and matched rule information.
-
-## Architecture and Workflow
-
-```text
-              Normalized JSON Event
-                       |
-                       v
-                Event Validator
-                       |
-                       v
-                 Detection Engine
-                       |
-             +---------+---------+
-             |                   |
-             v                   v
-        Rule Manager        Event Analyzer
-             |                   |
-             +---------+---------+
-                       |
-                       v
-                  Risk Scorer
-                       |
-                +------+------+
-                |             |
-             Normal        Suspicious
-                |             |
-                v             v
-          No Alert       Alert Generator
-                              |
-                              v
-                        JSON Alert File
-```
-
-### Main Components
-
-| Component | Responsibility |
-|---|---|
-| `validator.py` | Validates incoming event structure and fields. |
-| `rules.py` | Loads and evaluates YAML-configured detection rules. |
-| `analyzer.py` | Analyzes event information and detection results. |
-| `risk_scorer.py` | Calculates risk scores and severity classifications. |
-| `alert.py` | Generates structured JSON security alerts. |
-| `engine.py` | Coordinates the detection workflow. |
-| `main.py` | Provides the command-line interface. |
+Each generated alert includes relevant event information, matched detection rules, risk score, severity and detection explanation.
 
 ## Project Structure
 
 ```text
-cloud-sentinel/
+python-cloud-sentinel-security-detection-engine/
 │
 ├── config/
 │   ├── rules.yaml
 │   └── settings.yaml
-│
-├── samples/
-│   ├── normal_event.json
-│   ├── suspicious_login.json
-│   ├── unusual_api_activity.json
-│   └── security_group_change.json
 │
 ├── src/
 │   └── detector/
@@ -118,6 +77,12 @@ cloud-sentinel/
 │       ├── rules.py
 │       └── validator.py
 │
+├── samples/
+│   ├── normal_event.json
+│   ├── suspicious_login.json
+│   ├── unusual_api_activity.json
+│   └── security_group_change.json
+│
 ├── tests/
 │   ├── __init__.py
 │   ├── test_alerts.py
@@ -126,203 +91,140 @@ cloud-sentinel/
 │   ├── test_rules.py
 │   └── test_validation.py
 │
+├── docs/
+│   └── images/
+│
 ├── alerts/
-│   └── .gitkeep
-│
 ├── logs/
-│   └── .gitkeep
-│
 ├── main.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-## Installation
+## AWS Deployment Screenshots
 
-### Requirements
+### 1. AWS Lambda — Detection Engine
 
-- Python 3.11 or later
-- pip
-- Git (optional, for cloning the repository)
+The Python security detection function deployed on AWS Lambda, with its execution status and monitoring metrics.
 
-### 1. Clone the repository
+<img width="1678" height="882" alt="screenshots01-lambda-overview" src="https://github.com/user-attachments/assets/360738fb-5915-4653-aec4-147156a40ab0" />
 
-```bash
-git clone https://github.com/h1mnish/python-cloud-sentinel-security-detection-engine.git
-cd python-cloud-sentinel-security-detection-engine
-```
 
-### 2. Create a virtual environment
+### 2. Amazon EventBridge — Event Routing
 
-Windows PowerShell:
+Configured security event rule with GuardDuty Finding event pattern and Lambda target.
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+<img width="1671" height="885" alt="screenshots02-eventbridge-rules" src="https://github.com/user-attachments/assets/f6109608-dc90-4500-bc7e-ad5717a4b10d" />
 
-### 3. Install dependencies
 
-```bash
-python -m pip install -r requirements.txt
-```
+### 3. Amazon CloudWatch — Logs Insights
 
-## Usage
+CloudWatch log group and Logs Insights query used to inspect security event processing records.
 
-Run the detection engine using a sample event.
+<img width="1661" height="781" alt="screenshots03-cloudwatch-logs" src="https://github.com/user-attachments/assets/46055ff6-1ae7-4460-bc87-135658f0d94d" />
 
-### Analyze unusual API activity
 
-```bash
-python main.py --file samples/unusual_api_activity.json
-```
+### 4. Amazon SNS — Security Alerts
 
-### Analyze suspicious login activity
+SNS security alert topic and subscription configuration.
 
-```bash
-python main.py --file samples/suspicious_login.json
-```
+<img width="1672" height="585" alt="screenshots04-sns-security-alerts" src="https://github.com/user-attachments/assets/918bfbda-0208-403f-8983-f507265f00a8" />
 
-### Analyze security group changes
 
-```bash
-python main.py --file samples/security_group_change.json
-```
+### 5. AWS CloudTrail — Event History
 
-### Analyze normal activity
+CloudTrail event history showing AWS management activity associated with the EventBridge configuration.
 
-```bash
-python main.py --file samples/normal_event.json
-```
+<img width="1663" height="776" alt="screenshots05-cloudtrail-history" src="https://github.com/user-attachments/assets/115a01f5-ba26-4273-8571-008f037cef93" />
 
-Normal events do not generate security alerts.
 
-### Custom configuration paths
+### 6. AWS IAM — Permissions
 
-```bash
-python main.py --file samples/suspicious_login.json --settings config/settings.yaml --rules config/rules.yaml
-```
+Lambda execution role with CloudWatch logging permissions and a dedicated SNS publishing policy.
 
-Generated alerts are saved in the configured alerts directory. Processing logs are written to `logs/cloud-sentinel.log` by default.
+<img width="1665" height="799" alt="screenshots06-iam-permissions" src="https://github.com/user-attachments/assets/e4b4bcfa-dad4-4f85-a52a-aea30aac185b" />
 
-## Example Detection Output
 
-Illustrative example:
+### 7. AWS Security Hub — Findings
 
-```text
-[INFO] Detection rule matched: API-001 - Unusual API activity
-[INFO] Risk score calculated: 45/100
-[ALERT] Severity classified: MEDIUM
-[INFO] Security alert generated.
-```
+Security findings displayed with severity classifications and resource information.
 
-Generated alerts contain structured information such as:
+<img width="1664" height="739" alt="screenshots07-security-hub-findings" src="https://github.com/user-attachments/assets/9eb34d05-8c15-4907-957f-45e51a2eca24" />
 
-- Alert UUID
-- Event ID and event name
-- UTC detection timestamp
-- Severity and risk score
-- Detection explanation and reasons
-- Matched rule details
-- Source IP address
-- User identity
-- Affected resource
+
+## Python Implementation
+
+The Python application provides the detection logic, event validation, rule evaluation, risk scoring and structured alert generation.
+
+<img width="1774" height="860" alt="screenshots08-python-detection-output" src="https://github.com/user-attachments/assets/5e76466e-9e90-49dd-9850-50528e3936c2" />
+
 
 ## Testing
 
-Run the automated test suite:
+The project includes automated tests for:
+
+- Event validation.
+- Detection rule matching.
+- Suspicious activity detection.
+- Security group change detection.
+- Risk score boundaries.
+- Alert generation and JSON persistence.
+
+**Test Results: 14 passed**
+
+<img width="1777" height="888" alt="screenshots09-testing-results" src="https://github.com/user-attachments/assets/30b76b9f-e073-4f05-99d8-40c2e25cf741" />
+
+
+Run the test suite locally:
 
 ```bash
 python -m pytest -v
 ```
 
-### Test Coverage
+## Local Setup
 
-The test suite covers:
+```bash
+git clone https://github.com/h1mnish/python-cloud-sentinel-security-detection-engine.git
 
-- Event validation and invalid input handling
-- Detection rule matching
-- Suspicious login and unusual API activity detection
-- Security group and IAM activity detection
-- Normal-event alert suppression
-- Risk score boundaries and severity classification
-- Structured alert generation and JSON persistence
+cd python-cloud-sentinel-security-detection-engine
 
-**Latest recorded test result: 14 passed.**
+python -m venv .venv
+```
 
-## Screenshots and Demonstration
+Activate the virtual environment on Windows:
 
-The following screenshots document the project's detection workflow, configuration, alert handling, and test execution.
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-### 01 — Lambda Function Overview and Monitoring
+Install dependencies:
 
-<img width="1678" height="882" alt="screenshots01-lambda-overview" src="https://github.com/user-attachments/assets/6342ce55-01d1-4117-8a3f-cc5e5816d08c" />
+```bash
+pip install -r requirements.txt
+```
 
+Run a sample event:
 
-### 02 — EventBridge Rules and Targets
+```bash
+python main.py --file samples/security_group_change.json
+```
 
-<img width="1671" height="885" alt="screenshots02-eventbridge-rules" src="https://github.com/user-attachments/assets/a5b6f41a-bbc1-4077-89cf-1693dc5bfc3c" />
+Run all tests:
 
-
-### 03 — CloudWatch Logs Insights
-
-<img width="1661" height="781" alt="screenshots03-cloudwatch-logs" src="https://github.com/user-attachments/assets/30b3956a-1823-46cb-b020-f1632aea1160" />
-
-
-### 04 — SNS Security Alerts
-
-<img width="1672" height="585" alt="screenshots04-sns-security-alerts" src="https://github.com/user-attachments/assets/977ef5ac-190e-42e7-9351-71eb4e72656f" />
-
-
-### 05 — CloudTrail Event History
-
-<img width="1663" height="776" alt="screenshots05-cloudtrail-history" src="https://github.com/user-attachments/assets/eeb7e8e1-bf17-4090-babc-8916ea0b89ea" />
-
-
-### 06 — IAM Role and Permissions
-
-<img width="1665" height="799" alt="screenshots06-iam-permissions" src="https://github.com/user-attachments/assets/4797172e-6283-4a91-95da-849a8d9132f3" />
-
-
-### 07 — Security Hub Findings
-
-<img width="1664" height="739" alt="screenshots07-security-hub-findings" src="https://github.com/user-attachments/assets/420b4ea0-1421-49ce-90ac-37da26c54b5b" />
-
-
-### 08 — Python Detection Output
-
-<img width="1774" height="860" alt="screenshots08-python-detection-output" src="https://github.com/user-attachments/assets/74d09b4f-c334-4fd8-b2a4-d24396412100" />
-
-
-### 09 — Automated Testing Results
-
-<img width="1777" height="888" alt="screenshots09-testing-results" src="https://github.com/user-attachments/assets/ed0e0b0b-b5d3-4da6-b875-cc665c30026f" />
-
-
-## Current Limitations
-
-- Accepts normalized local JSON events rather than collecting live cloud telemetry.
-- Does not include AWS SDKs, cloud APIs, event streams, or provider integrations.
-- Does not persist cross-event correlation state.
-- Repeated failed-login detection uses the `failed_login_count` field supplied in the event.
-- Unusual API activity and login novelty rely on explicit event indicators such as `unusual_api_activity`, `new_device`, and `new_location`.
-- Does not learn behavioral baselines or independently determine whether an event is anomalous.
-- Evaluates rules on individual events using the documented operators.
+```bash
+python -m pytest -v
+```
 
 ## Future Improvements
 
-Potential future extensions include:
-
-- AWS and other cloud-provider event adapters.
-- Live event ingestion and monitoring.
-- Persistent identity and behavioral baselines.
-- Cross-event correlation and aggregation.
-- Alert delivery integrations.
-- Rule versioning and management.
-- Expanded event schemas and validation.
-
-These are proposed enhancements and are not part of the current implementation.
+- Expanded event-source coverage.
+- Persistent cross-event correlation.
+- Behavioral baselines for anomaly detection.
+- Additional detection rules.
+- Enhanced alert enrichment and notification workflows.
+- Infrastructure as Code deployment.
+- Expanded automated integration testing.
 
 ## Author
 
@@ -332,4 +234,4 @@ GitHub: [@h1mnish](https://github.com/h1mnish)
 
 ---
 
-*Python Cloud Sentinel — Security Event Detection Through Configurable Rules and Risk Analysis.*
+**Python Cloud Sentinel — AWS-based Security Detection and Monitoring**
